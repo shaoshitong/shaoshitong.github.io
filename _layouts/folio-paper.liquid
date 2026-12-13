@@ -1,0 +1,35 @@
+---
+---
+{% assign zh = false %}{% if page.lang == 'zh-CN' %}{% assign zh = true %}{% endif %}
+{% assign extra = site.data.highlights[entry.key] %}
+{% assign url = entry.html %}{% assign arxiv = extra.arxiv %}
+{% if entry.doi contains 'arxiv.' %}{% assign arxiv = entry.doi | split: 'arxiv.' | last %}{% endif %}
+{% if arxiv %}{% assign url = 'https://arxiv.org/abs/' | append: arxiv %}{% endif %}
+<article id="{{ entry.key }}" class="paper" data-year="{{ entry.year }}">
+  {% if extra.figure and page.section == 'home' %}
+    <a class="figure-link" href="{{ url }}" tabindex="-1" aria-hidden="true">
+      <img src="/assets/figures/{{ extra.figure }}.jpeg" alt="" width="232" height="136" loading="lazy">
+    </a>
+  {% endif %}
+  <div class="paper-body">
+    <div class="venue">{{ entry.abbr | escape }} <span>{{ entry.year }}</span></div>
+    <h3><a href="{{ url }}">{{ entry.title | escape }}</a></h3>
+    <div class="authors">
+      {%- for author in entry.author_array -%}
+        {%- if forloop.index == 4 -%}<button class="more" aria-expanded="false" hidden>{% if zh %}等 {{ forloop.length }} 位作者{% else %}+{{ forloop.length | minus: 3 }} more{% endif %}</button><span class="others">{%- endif -%}
+        {%- unless forloop.first -%}, {% endunless -%}
+        {%- if author.last == 'Shao' and author.first == 'Shitong' -%}<strong>{{ author.first }} {{ author.last }}</strong>{%- else -%}{{ author.first | escape }} {{ author.last | escape }}{%- endif -%}
+        {%- if forloop.last and forloop.length > 3 -%}</span>{%- endif -%}
+      {%- endfor -%}
+    </div>
+    {% if entry.note %}<div class="note">{{ entry.note | escape }}</div>{% endif %}
+    <div class="resources">
+      <a href="{{ url }}"><svg><use href="#file"/></svg>{% if zh %}论文{% else %}Paper{% endif %}</a>
+      {% if extra.project %}<a href="{{ extra.project }}"><svg><use href="#globe"/></svg>{% if zh %}项目{% else %}Project{% endif %}</a>{% endif %}
+      {% if extra.code %}<a href="{{ extra.code }}"><svg><use href="#github"/></svg>{% if zh %}代码{% else %}Code{% endif %}</a>{% endif %}
+      {% if entry.doi and arxiv %}<a href="https://doi.org/{{ entry.doi }}">DOI</a>{% endif %}
+      <button class="cite" aria-expanded="false" aria-controls="bib-{{ entry.key }}"><svg><use href="#quote"/></svg>BibTeX</button>
+    </div>
+    <div class="bib" id="bib-{{ entry.key }}" hidden><button class="copy">{% if zh %}复制{% else %}Copy{% endif %}</button><pre><code>{{ entry.bibtex | escape }}</code></pre></div>
+  </div>
+</article>

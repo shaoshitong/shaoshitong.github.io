@@ -1,5 +1,6 @@
 ---
-layout: page
+layout: folio
+section: privacy
 title: Privacy
 permalink: /privacy/
 nav: false

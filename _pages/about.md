@@ -1,48 +1,15 @@
 ---
-layout: about
+layout: folio
 title: about
 permalink: /
-subtitle: Generative AI Researcher · Ph.D. Student at HKUST(GZ)
-
-profile:
-  align: right
-  image: shitong-shao-profile.png
-  image_circular: false
-  more_info: >
-    <p>Hong Kong University of Science and Technology (Guangzhou)</p>
-    <p>Guangzhou, China</p>
-
-selected_papers: false
-social: true
-
-announcements:
-  enabled: true
-  scrollable: false
-  limit: 5
-
-latest_posts:
-  enabled: false
+section: home
+lang: en
+alternate: /zh/
 ---
 
-<div class="anime-background" aria-hidden="true">
-  <video autoplay muted loop playsinline preload="auto">
-    <source src="{{ '/assets/video/anime-background.mp4' | relative_url }}" type="video/mp4">
-  </video>
-  <div class="anime-background__overlay"></div>
-</div>
-
-I am **Shitong Shao (Sutton)**, a Ph.D. student in Data Science and Analytics at **HKUST(GZ)**, advised by Prof. Zeke Xie. My research focuses on efficient generative modeling, with an emphasis on video diffusion, model distillation, efficient sampling, and production-ready generation systems.
-
-My work spans the full path from method design to deployment. At **First-Intelligence** and **Hedra**, I contributed to real-world video-generation products, including HYVideo-1.5 and Character-C3. I am currently a Research Intern at **ByteDance Seed**, where I work on GAN design and distillation for image generation models.
-
-<div class="research-metric" aria-label="Google Scholar citations">
-  <span class="research-metric__value">{{ site.citation_count }}</span>
-  <span class="research-metric__label">Google Scholar citations</span>
-</div>
-
-<p class="language-link"><a href="{{ '/zh/' | relative_url }}">中文主页 →</a></p>
-
 ## Research {#research}
+
+I’m Shitong Shao (Sutton), a Ph.D. student in Data Science and Analytics at the Hong Kong University of Science and Technology (Guangzhou). At First-Intelligence and Hedra, I worked on HYVideo-1.5 and Character-C3. [Google Scholar · {{ site.citation_count }} citations](https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }})
 
 ### Efficient generative modeling
 
@@ -55,12 +22,6 @@ I explore how initial-noise design and sampling-trajectory optimization can impr
 ### Research-to-production translation
 
 I turn research ideas into deployable video-generation systems, with experience across training, systems optimization, serving, and product integration.
-
-## Selected publications
-
-{% bibliography --query @*[selected=true]* %}
-
-<p class="section-more"><a href="{{ '/publications/' | relative_url }}">View all 56 publications →</a></p>
 
 ## Experience {#experience}
 

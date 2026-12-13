@@ -1,0 +1,15 @@
+# Keys correspond to _bibliography/papers.bib. Figures are from the linked papers.
+Shao2026LIVEditor14B:
+  figure: liveditor
+  project: https://xie-lab-ml.github.io/liveditor-page/
+  code: https://github.com/xie-lab-ml/Lightning-Unified-Video-Editor-via-In-Context-Sparse-Attention
+Shao2026Improvedand:
+  figure: core2
+  arxiv: "2503.09662"
+  code: https://github.com/xie-lab-ml/CoRe2
+Shao2026FastLightGenFast:
+  figure: fastlight
+Huang2025AcceleratingDiffusion:
+  figure: condensation
+Zhou2025GoldenNoise:
+  code: https://github.com/xie-lab-ml/Golden-Noise-for-Diffusion-Models

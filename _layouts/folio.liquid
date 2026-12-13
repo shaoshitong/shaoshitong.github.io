@@ -1,0 +1,83 @@
+---
+---
+{% assign zh = false %}{% if page.lang == 'zh-CN' %}{% assign zh = true %}{% endif %}
+{% assign home = '/' %}{% if zh %}{% assign home = '/zh/' %}{% endif %}
+{% assign library = home | append: 'publications/' %}
+{% assign posts = '/posts/?lang=en' %}{% if zh %}{% assign posts = '/posts/?lang=zh' %}{% endif %}
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% unless page.section == 'home' %}{{ page.title | escape }} · {% endunless %}{{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | strip | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% if page.alternate %}<link rel="alternate" hreflang="{% if zh %}en{% else %}zh-CN{% endif %}" href="{{ page.alternate | absolute_url }}">{% endif %}
+  <meta property="og:title" content="{{ site.title | escape }}">
+  <meta property="og:image" content="{{ '/assets/img/shitong-shao-profile.png' | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/figures/seal.svg' | relative_url }}">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('folio-theme') || 'light'}catch(e){}</script>
+  <link rel="preload" href="{{ '/assets/fonts/newsreader-latin-standard-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/folio/style.css' | relative_url }}">
+  <script defer src="{{ '/assets/folio/folio.js' | relative_url }}"></script>
+</head>
+<body class="folio {{ page.section }}">
+  {% include icons.html %}
+  <a class="skip" href="#main">{% if zh %}跳至正文{% else %}Skip to content{% endif %}</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a href="{{ home | relative_url }}" class="signature" aria-label="Sutton · Shitong Shao">
+        <img src="{{ '/assets/figures/seal.svg' | relative_url }}" width="32" height="32" alt="">
+        <span>Sutton</span>
+      </a>
+      <nav id="navigation" aria-label="{% if zh %}主导航{% else %}Navigation{% endif %}">
+        <a href="{{ home | relative_url }}#about" {% if page.section == 'home' %}aria-current="page"{% endif %}>{% if zh %}关于我{% else %}About{% endif %}</a>
+        <a href="{{ library | relative_url }}" {% if page.section == 'library' %}aria-current="page"{% endif %}>{% if zh %}论文{% else %}Publications{% endif %}</a>
+        <a href="{{ posts | relative_url }}">{% if zh %}文章{% else %}Posts{% endif %}</a>
+        <a href="{{ home | relative_url }}#experience">{% if zh %}经历{% else %}Experience{% endif %}</a>
+        <a href="{{ '/cv/' | relative_url }}" {% if page.section == 'resume' %}aria-current="page"{% endif %}>{% if zh %}简历{% else %}CV{% endif %}</a>
+      </nav>
+      <div class="tools">
+        <a href="{{ page.alternate | default: '/zh/' | relative_url }}" class="translate">{% if zh %}EN{% else %}中文{% endif %}</a>
+        <button class="theme-switch" aria-label="{% if zh %}深色模式{% else %}Dark mode{% endif %}" aria-pressed="false"><svg><use href="#moon"/></svg><svg><use href="#sun"/></svg></button>
+        <button class="hamburger" aria-label="{% if zh %}菜单{% else %}Menu{% endif %}" aria-controls="navigation" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    {% case page.section %}
+    {% when 'home' %}
+      {% include cover.html %}
+      {% include updates.html %}
+      <section class="wrap papers" id="publications">
+        <div class="section-heading">
+          <h2 id="selected-publications">{% if zh %}精选论文{% else %}Selected publications{% endif %}</h2>
+          <a class="all" href="{{ library | relative_url }}">{% if zh %}全部 {% bibliography_count %} 篇{% else %}All {% bibliography_count %} papers{% endif %} <svg><use href="#right"/></svg></a>
+        </div>
+        <div class="results">{% bibliography --query @*[selected=true]* --template folio-paper %}</div>
+        <a class="all" href="{{ library | relative_url }}">{% if zh %}查看完整论文列表{% else %}Browse all publications{% endif %} <svg><use href="#right"/></svg></a>
+      </section>
+      {% include notes.html %}
+      <div class="wrap profile-content">{{ content }}</div>
+    {% when 'library' %}
+      <section class="wrap archive papers">
+        <h1>{% if zh %}全部论文{% else %}Publications{% endif %}</h1>
+        <div class="find">
+          <label><svg><use href="#icon-search"/></svg><input type="search" id="search" placeholder="{% if zh %}搜索标题、作者或会议期刊{% else %}Search by title, author or venue{% endif %}" aria-label="{% if zh %}搜索论文{% else %}Search publications{% endif %}"></label>
+          <select aria-label="{% if zh %}年份{% else %}Year{% endif %}"><option value="">{% if zh %}所有年份{% else %}All years{% endif %}</option></select>
+          <output aria-live="polite">{% bibliography_count %} {% if zh %}篇{% else %}papers{% endif %}</output>
+        </div>
+        <div class="results">{% bibliography --template folio-paper %}</div>
+        <div class="no-results" hidden><p>{% if zh %}没有匹配的论文。{% else %}No matching papers.{% endif %}</p><button class="all">{% if zh %}清除筛选{% else %}Clear filters{% endif %}</button></div>
+      </section>
+    {% else %}
+      <section class="wrap simple"><h1>{{ page.title }}</h1>{{ content }}</section>
+    {% endcase %}
+  </main>
+  <footer class="wrap foot">
+    <span>© {{ site.time | date: '%Y' }} Shitong Shao</span>
+    <a href="{{ '/privacy/' | relative_url }}">{% if zh %}隐私{% else %}Privacy{% endif %}</a>
+    <a href="#main">{% if zh %}回到顶部{% else %}Back to top{% endif %} ↑</a>
+  </footer>
+</body>
+</html>

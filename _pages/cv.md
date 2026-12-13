@@ -1,5 +1,6 @@
 ---
-layout: page
+layout: folio
+section: resume
 permalink: /cv/
 title: CV
 description: Curriculum vitae of Shitong Shao.

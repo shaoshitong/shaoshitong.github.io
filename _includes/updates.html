@@ -1,0 +1,20 @@
+{% assign updates = site.news | sort: 'date' | reverse %}
+{% if updates.size > 0 %}
+<section class="wrap updates" id="news">
+  <h2>{% if zh %}动态{% else %}News{% endif %}</h2>
+  <div id="news-items">
+    {% for item in updates %}
+      <div class="update">
+        <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%Y.%m.%d' }}</time>
+        {% if zh and item.zh %}{{ item.zh | markdownify }}{% else %}{{ item.content | markdownify }}{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+  {% if updates.size > 1 %}
+    <button class="news-toggle" hidden aria-expanded="false" aria-controls="news-items">
+      <span>{% if zh %}更多动态{% else %}All news{% endif %}</span>
+      <svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>
+    </button>
+  {% endif %}
+</section>
+{% endif %}

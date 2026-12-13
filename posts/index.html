@@ -4,13 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Posts · Shitong Shao</title>
+  <script src="shared/reader-theme.js"></script>
   <link rel="stylesheet" href="shared/blog.css">
 </head>
 <body data-lang="zh">
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
-        <a href="/">Shitong Shao</a>
+        <a href="/"><img alt="" src="/assets/figures/seal.svg" width="28" height="28"><span>Shitong Shao</span></a>
         <span class="topbar-sep">/</span>
         <span>Posts</span>
       </div>
@@ -21,41 +22,36 @@
     </div>
   </header>
 
-  <main class="container">
+  <main class="container post-index">
     <h1 class="lang-zh">技术博客与笔记</h1>
     <h1 class="lang-en">Posts &amp; Technical Notes</h1>
-    <p class="lang-zh" style="color:var(--dim);">按 <code>[编号]-[aigc/llm]-[标题]</code> 归档，支持中英文一键切换。</p>
-    <p class="lang-en" style="color:var(--dim);">Archived as <code>[index]-[aigc/llm]-[title]</code> with bilingual (ZH / EN) toggle.</p>
 
     <div class="post-grid">
       <a class="post-card" href="04-llm-loop-transformer/">
-        <div class="post-meta" style="margin-bottom:8px;">
+        <div class="post-meta">
           <span class="badge badge-llm">LLM</span>
-          <span class="post-card-slug" style="margin:0;">04-llm-loop-transformer</span>
           <span>2026-11</span>
         </div>
         <div class="post-card-title lang-zh">Loop Transformer 学习：原理、流派与分析</div>
         <div class="post-card-title lang-en">Understanding Loop Transformers: Principles, Paradigms, and Analysis</div>
-        <p class="post-card-desc lang-zh">系统梳理 Huginn、Ouro、LoopFormer、Looped-DiT、Closing the Loop、Parcae、Iso-depth、SMELT、Inkling 2 Mini、LPT、LoopFill 及一线社区实测争议。</p>
-        <p class="post-card-desc lang-en">A structured deep dive into Huginn, Ouro, LoopFormer, Looped-DiT, Closing the Loop, Parcae, Iso-depth, SMELT, Inkling 2 Mini, LPT, LoopFill, and practitioner discussions.</p>
+        <p class="post-card-desc lang-zh">从 Huginn、Ouro 到 LoopFormer，分析共享层如何影响训练稳定性、推理预算与 KV 缓存。</p>
+        <p class="post-card-desc lang-en">How shared layers affect training stability, inference budgets and KV caching in Huginn, Ouro and LoopFormer.</p>
       </a>
 
       <a class="post-card" href="03-aigc-echosparse/">
-        <div class="post-meta" style="margin-bottom:8px;">
+        <div class="post-meta">
           <span class="badge badge-aigc">AIGC</span>
-          <span class="post-card-slug" style="margin:0;">03-aigc-echosparse</span>
           <span>2026</span>
         </div>
         <div class="post-card-title lang-zh">EchoSparse：视频扩散模型稀疏注意力与推理加速笔记</div>
         <div class="post-card-title lang-en">EchoSparse: Sparse Attention and Kernel Acceleration for Video Diffusion</div>
-        <p class="post-card-desc lang-zh">基于知乎专栏原文整理，支持中英文切换阅读。</p>
-        <p class="post-card-desc lang-en">Bilingual edition adapted from the original Zhihu technical post.</p>
+        <p class="post-card-desc lang-zh">从跨步复用 LSE、多层级代表块到稀疏内核，分析视频扩散模型的注意力开销。</p>
+        <p class="post-card-desc lang-en">How reusing statistics across denoising steps and packing sparse blocks speeds up video diffusion. English summary.</p>
       </a>
 
       <a class="post-card" href="02-aigc-score-centering-dmd/">
-        <div class="post-meta" style="margin-bottom:8px;">
+        <div class="post-meta">
           <span class="badge badge-aigc">AIGC</span>
-          <span class="post-card-slug" style="margin:0;">02-aigc-score-centering-dmd</span>
           <span>2026</span>
         </div>
         <div class="post-card-title lang-zh">Score Centering 在 DMD 上的一些思考</div>
@@ -65,15 +61,14 @@
       </a>
 
       <a class="post-card" href="01-aigc-av-gen-blog-1/">
-        <div class="post-meta" style="margin-bottom:8px;">
+        <div class="post-meta">
           <span class="badge badge-aigc">AIGC</span>
-          <span class="post-card-slug" style="margin:0;">01-aigc-av-gen-blog-1</span>
           <span>2026</span>
         </div>
         <div class="post-card-title lang-zh">现代音视频生成完全指南：从数据清洗到 AI 导演智能体</div>
         <div class="post-card-title lang-en">A Complete Guide to Modern Audio-Video Generation: From Data Cleaning to AI Director Agents</div>
         <p class="post-card-desc lang-zh">12 章原生音视频生成工程与算法连载，涵盖数据管线、PE、Caption、MoE 架构、多阶段训练、推理加速与视频对比实验室。</p>
-        <p class="post-card-desc lang-en">12-chapter engineering and algorithmic guide covering data pipelines, PE, captioning, MoE architectures, multi-stage training, inference acceleration, and a video comparison lab.</p>
+        <p class="post-card-desc lang-en">A 12-chapter Chinese-language engineering and algorithmic guide covering data pipelines, PE, captioning, MoE architectures, multi-stage training, inference acceleration, and a video comparison lab.</p>
       </a>
     </div>
   </main>

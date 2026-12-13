@@ -1,0 +1,11 @@
+<section class="wrap notes" id="posts">
+  <div class="section-heading">
+    <h2>{% if zh %}技术文章{% else %}Posts{% endif %}</h2>
+    <a class="all" href="{{ posts | relative_url }}">{% if zh %}全部文章{% else %}All posts{% endif %} <svg><use href="#right"/></svg></a>
+  </div>
+  {% for item in site.data.notes %}
+  <a class="note-row" href="{{ '/posts/' | relative_url }}{{ item.slug }}/?lang={% if zh %}zh{% else %}en{% endif %}">
+    <span>{{ item.tag }}</span>{% if zh %}{{ item.zh }}{% else %}{{ item.en }}{% endif %}<svg><use href="#right"/></svg>
+  </a>
+  {% endfor %}
+</section>

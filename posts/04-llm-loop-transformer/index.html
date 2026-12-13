@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>04-llm-loop-transformer · Shitong Shao</title>
+  <title>Loop Transformer 学习：原理、流派与分析 · Shitong Shao</title>
+  <script src="../shared/reader-theme.js"></script>
   <link rel="stylesheet" href="../shared/blog.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../shared/katex/katex.min.css">
+  <script defer src="../shared/katex/katex.min.js"></script>
+  <script defer src="../shared/katex/contrib/auto-render.min.js"></script>
 </head>
 <body data-lang="zh">
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
-        <a href="/">Shitong Shao</a>
+        <a href="/"><img alt="" src="/assets/figures/seal.svg" width="28" height="28"><span>Shitong Shao</span></a>
         <span class="topbar-sep">/</span>
         <a href="../">Posts</a>
-        <span class="topbar-sep">/</span>
-        <span>04-llm-loop-transformer</span>
       </div>
       <div class="lang-switch" role="group" aria-label="Language switch">
         <button class="lang-btn active" data-set-lang="zh">中文</button>
@@ -29,12 +28,11 @@
   <main class="container">
     <div class="post-meta">
       <span class="badge badge-llm">LLM</span>
-      <span>04-llm-loop-transformer</span>
       <span>2026-11</span>
     </div>
 
     <div class="lang-zh">
-      <h1>Loop Transformer 学习：原理、流派与分析</h1>
+      <h1>Loop Transformer <span style="white-space:nowrap">学习：</span><wbr>原理、流派与分析</h1>
       <p>写在前面，最近在学LLM，Loop Transformer似乎非常火，据说a%和o家都用上，以及传言CoT是那种看不懂的玩意就是Loop了，然后TML也开源了LooP Transformer: lnKling 2.0 Mini，以及GLM-5.4也是，那么便试试看过一遍Loop Transformer，学习一遍。</p>
 <h2>Loop Transformer是什么？为什么会选择“循环”？</h2>
 <p>Loop Transformer不再继续单独考虑把网络叠高、给每一层配一套独立权重，而是把中间那几层拎出来，拿着同一套参数反复跑很多遍（有点像Diffusion和DLM，但迭代发生的轴不一样）。Loop Transformer是在深度（计算量）轴上循环，序列维度上依然是标准的并行Self-Attention和因果掩码，只是同一个token在吐出最终预测之前，要在模型内部重复经过一部分参数而已。相较于标准Dense Transformer，它不再把参数量和计算量死死绑定在一起，而是在恒定参数量前提下scaling计算深度，直觉上和隐空间里的CoT类似。</p>

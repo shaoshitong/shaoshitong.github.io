@@ -1,0 +1,35 @@
+<section id="about" class="cover">
+  <div class="art">
+    <div class="scene">
+      <video muted loop playsinline preload="none" aria-hidden="true" data-src="{{ '/assets/video/anime-background.mp4' | relative_url }}"></video>
+    </div>
+    <button class="motion" aria-label="{% if zh %}播放背景{% else %}Play background{% endif %}">
+      <svg><use href="#play"/></svg>
+    </button>
+  </div>
+  <div class="wrap intro">
+    <div class="bio">
+      <div class="identity">
+        <a href="{{ '/assets/img/shitong-shao-profile.png' | relative_url }}" aria-label="{% if zh %}查看个人照片{% else %}View profile photo{% endif %}"><img src="{{ '/assets/img/shitong-shao-profile-480.webp' | relative_url }}" width="72" height="72" alt="Shitong Shao"></a>
+        <div>
+          <p>{% if zh %}生成式人工智能研究者{% else %}Generative AI Researcher{% endif %}</p>
+          <span>{% if zh %}香港科技大学（广州）博士生{% else %}Ph.D. student at HKUST(GZ){% endif %}</span>
+        </div>
+      </div>
+      <h1>{% if zh %}邵世通 <span>Shitong Shao</span>{% else %}Shitong Shao <span lang="zh-CN">邵世通</span>{% endif %}</h1>
+      {% if zh %}
+        <p>我研究如何用更少的计算量生成高质量的图像和视频，主要关注<strong>视频扩散、模型蒸馏与高效采样</strong>。</p>
+        <p>目前在 <strong>字节跳动 Seed</strong> 实习，研究图像生成中的 GAN 设计与蒸馏。我的博士导师是 Zeke Xie 教授。</p>
+      {% else %}
+        <p>I work on making image and video generation faster through <strong>video diffusion, model distillation</strong> and <strong>efficient sampling</strong>.</p>
+        <p>At <strong>ByteDance Seed</strong>, I’m a research intern working on GANs and distillation for image generation. My Ph.D. advisor is Prof. Zeke Xie.</p>
+      {% endif %}
+      <div class="contact">
+        <a href="mailto:{{ site.data.socials.email }}"><svg><use href="#mail"/></svg>{% if zh %}邮件{% else %}Email{% endif %}</a>
+        <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}"><svg><use href="#cap"/></svg>Scholar</a>
+        <a href="https://github.com/{{ site.data.socials.github_username }}"><svg><use href="#github"/></svg>GitHub</a>
+        <a href="{{ site.data.socials.cv_pdf | relative_url }}"><svg><use href="#file"/></svg>{% if zh %}简历{% else %}CV{% endif %}</a>
+      </div>
+    </div>
+  </div>
+</section>

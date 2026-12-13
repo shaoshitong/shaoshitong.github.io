@@ -1,0 +1,16 @@
+- slug: 04-llm-loop-transformer
+  tag: LLM
+  en: Understanding Loop Transformers
+  zh: Loop Transformer 学习、原理与分析
+- slug: 03-aigc-echosparse
+  tag: AIGC
+  en: Sparse attention for video diffusion with EchoSparse
+  zh: 关于近似稀疏注意力的进一步思考
+- slug: 02-aigc-score-centering-dmd
+  tag: AIGC
+  en: Applying score centering to DMD
+  zh: Score Centering 在 DMD 上的一些思考
+- slug: 01-aigc-av-gen-blog-1
+  tag: AIGC
+  en: A guide to audio and video generation (in Chinese)
+  zh: 现代音视频生成完全指南

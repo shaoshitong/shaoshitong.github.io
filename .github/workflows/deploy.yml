@@ -7,6 +7,8 @@ on:
       - main
     paths:
       - "assets/**"
+      - "posts/**"
+      - "bin/prepare_web_video.py"
       - "**.bib"
       - "**.html"
       - "**.js"
@@ -35,6 +37,8 @@ on:
       - main
     paths:
       - "assets/**"
+      - "posts/**"
+      - "bin/prepare_web_video.py"
       - "**.bib"
       - "**.html"
       - "**.js"
@@ -99,10 +103,11 @@ jobs:
           value: ${{ github.repository }}
       - name: Install and Build 🔧
         run: |
-          sudo apt-get update && sudo apt-get install -y imagemagick
+          sudo apt-get update && sudo apt-get install -y imagemagick ffmpeg
           pip3 install --upgrade nbconvert
           export JEKYLL_ENV=production
           bundle exec jekyll build
+          python3 bin/prepare_web_video.py
       - name: Purge unused CSS 🧹
         run: |
           npm install -g purgecss

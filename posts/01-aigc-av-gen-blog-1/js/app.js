@@ -62,6 +62,9 @@ function renderSidebar(currentFile) {
         const text = a.getAttribute("data-title") || "";
         a.style.display = text.includes(q) ? "flex" : "none";
       });
+      navRoot.querySelectorAll(".nav-group").forEach(group => {
+        group.hidden = ![...group.querySelectorAll(".nav-item")].some(a => a.style.display !== "none");
+      });
     });
   }
 }
@@ -220,16 +223,20 @@ function initSyncedVideoComparators() {
       });
     }
 
-    master.addEventListener("timeupdate", () => {
+    const updateTime = () => {
       if (scrubber && master.duration) {
         scrubber.value = (master.currentTime / master.duration) * 100;
       }
       if (timeLabel) {
         timeLabel.textContent = `${fmt(master.currentTime)} / ${fmt(master.duration)}`;
       }
-    });
-
+    };
+    master.addEventListener("timeupdate", updateTime);
+    master.addEventListener("loadedmetadata", updateTime);
+    updateTime();
+    master.addEventListener("pause", () => { playBtn.textContent = "▶ 同步播放"; });
     master.addEventListener("ended", () => {
+      videos.forEach(video => video.pause());
       playBtn.textContent = "▶ 同步播放";
     });
   });
@@ -239,8 +246,22 @@ function initMobileMenu() {
   const btn = document.getElementById("menu-toggle");
   const sidebar = document.getElementById("sidebar");
   if (!btn || !sidebar) return;
-  btn.addEventListener("click", () => {
-    sidebar.classList.toggle("open");
+  btn.setAttribute("aria-controls", "sidebar");
+  function setOpen(open) {
+    sidebar.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "收起导航" : "展开导航");
+  }
+  setOpen(false);
+  btn.addEventListener("click", () => setOpen(!sidebar.classList.contains("open")));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && sidebar.classList.contains("open")) {
+      setOpen(false);
+      btn.focus();
+    }
+  });
+  document.addEventListener("click", event => {
+    if (!sidebar.contains(event.target) && !btn.contains(event.target)) setOpen(false);
   });
 }
 

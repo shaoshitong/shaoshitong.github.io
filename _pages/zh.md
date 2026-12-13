@@ -1,46 +1,17 @@
 ---
-layout: about
+layout: folio
 title: 中文
 permalink: /zh/
 nav: true
 nav_order: 90
-subtitle: 生成式人工智能研究者 · 香港科技大学（广州）博士生
-
-profile:
-  align: right
-  image: shitong-shao-profile.png
-  image_circular: false
-  more_info: >
-    <p>香港科技大学（广州）</p>
-    <p>中国广州</p>
-
-selected_papers: false
-social: true
-announcements:
-  enabled: false
-latest_posts:
-  enabled: false
+section: home
+lang: zh-CN
+alternate: /
 ---
 
-<div class="anime-background" aria-hidden="true">
-  <video autoplay muted loop playsinline preload="auto">
-    <source src="{{ '/assets/video/anime-background.mp4' | relative_url }}" type="video/mp4">
-  </video>
-  <div class="anime-background__overlay"></div>
-</div>
-
-我是**邵世通（Sutton）**，香港科技大学（广州）数据科学与分析学域博士生，导师为 Zeke Xie 教授。我的研究聚焦高效生成建模，主要关注视频扩散模型、模型蒸馏、高效采样与可落地的生成系统。
-
-我的研究覆盖从方法设计到实际部署的完整链路。我曾在 **First-Intelligence** 和 **Hedra** 参与 HYVideo-1.5、Character-C3 等视频生成系统，目前在**字节跳动 Seed** 实习，研究面向图像生成模型的 GAN 架构设计与蒸馏。
-
-<div class="research-metric" aria-label="Google Scholar 引用次数">
-  <span class="research-metric__value">{{ site.citation_count }}</span>
-  <span class="research-metric__label">Google Scholar 引用</span>
-</div>
-
-<p class="language-link"><a href="{{ '/' | relative_url }}">English homepage →</a></p>
-
 ## 研究方向 {#research}
+
+我是邵世通（Sutton），在香港科技大学（广州）数据科学与分析学域攻读博士学位。我曾在 First-Intelligence 和 Hedra 参与 HYVideo-1.5 和 Character-C3 的研发。 [Google Scholar · {{ site.citation_count }} 次引用](https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }})
 
 ### 高效生成建模
 
@@ -53,12 +24,6 @@ latest_posts:
 ### 从研究到产品
 
 我致力于将研究方法转化为可部署的视频生成系统，在模型训练、系统优化、在线服务与产品集成方面具有完整实践经验。
-
-## 精选论文
-
-{% bibliography --query @*[selected=true]* %}
-
-<p class="section-more"><a href="{{ '/zh/publications/' | relative_url }}">查看全部 56 篇论文 →</a></p>
 
 ## 研究与产业经历 {#experience}
 
