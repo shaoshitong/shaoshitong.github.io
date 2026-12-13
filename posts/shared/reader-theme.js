@@ -3,6 +3,31 @@
   try {
     root.dataset.theme = localStorage.getItem("folio-theme") || "light";
   } catch {}
+  // Use the arrow keys for wide content without adding tab stops to short formulas.
+  addEventListener("load", () => {
+    const blocks = document.querySelectorAll(
+      "main pre, .table-wrap, .math-block, .katex-display, :not(.katex-display) > .katex",
+    );
+    if (!blocks.length) return;
+    const update = () => {
+      const overflow = Array.from(blocks, (el) => el.scrollWidth > el.clientWidth + 1);
+      blocks.forEach((el, i) => {
+        if (overflow[i]) el.tabIndex = 0;
+        else el.removeAttribute("tabindex");
+      });
+    };
+    update();
+    document.fonts?.ready.then(update);
+    new MutationObserver(update).observe(document.body, {
+      attributes: true,
+      attributeFilter: ["data-lang"],
+    });
+    let pending;
+    addEventListener("resize", () => {
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(update);
+    });
+  });
   document.addEventListener("DOMContentLoaded", () => {
     const button = document.createElement("button");
     button.type = "button";

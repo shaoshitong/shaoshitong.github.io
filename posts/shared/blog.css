@@ -718,3 +718,13 @@ figcaption {
     transition: none !important;
   }
 }
+
+main :is(p, li, td, figcaption) a {
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+  text-decoration-thickness: 1px;
+}
+main [tabindex="0"]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

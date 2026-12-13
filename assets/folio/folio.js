@@ -171,7 +171,7 @@
           if (!reduced.matches && entry.target.animate)
             entry.target.animate(
               [
-                { opacity: 0.55, transform: "translateY(14px)" },
+                { opacity: 0.96, transform: "translateY(14px)" },
                 { opacity: 1, transform: "none" },
               ],
               { duration: 480, easing: "ease-out" },

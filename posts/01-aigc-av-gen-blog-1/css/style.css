@@ -1062,3 +1062,13 @@ th,td {overflow-wrap:normal}
 @media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto} * {transition:none!important}}
 
 @media(max-width:900px){.sidebar{max-width:90vw;visibility:hidden}.sidebar.open {visibility:visible}}
+
+main :is(p, li, td, figcaption) a {
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+  text-decoration-thickness: 1px;
+}
+main [tabindex="0"]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
