@@ -26,7 +26,7 @@ I turn research ideas into deployable video-generation systems, with experience 
 ## Experience {#experience}
 
 **Research Intern · ByteDance Seed**<br>
-_Apr. 22, 2026 – Present_<br>
+_Started Apr. 22, 2026_<br>
 Research on GAN distillation for efficient generative modeling.
 
 **Research Scientist Intern · First-Intelligence**<br>

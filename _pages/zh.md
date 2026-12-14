@@ -28,7 +28,7 @@ alternate: /
 ## 研究与产业经历 {#experience}
 
 **研究实习生 · 字节跳动 Seed**<br>
-_2026 年 4 月 22 日至今_<br>
+_2026 年 4 月 22 日入职_<br>
 研究方向：面向高效生成建模的 GAN 蒸馏。
 
 **研究科学家实习生 · First-Intelligence**<br>
