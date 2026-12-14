@@ -603,20 +603,23 @@ figcaption {
   height: 40px;
 }
 .post-index {
-  max-width: 960px;
+  max-width: 1180px;
+  padding-top: 28px;
 }
 .post-index h1 {
-  font-size: clamp(36px, 5vw, 60px);
+  font-size: clamp(30px, 3.5vw, 44px);
+  margin: 0 0 14px;
 }
 .post-grid {
-  margin-top: 36px;
   border-top: 1px solid var(--hair);
 }
 .post-card {
-  display: block;
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 5px 20px;
   position: relative;
   border-bottom: 1px solid var(--hair);
-  padding: 30px 52px 30px 0;
+  padding: 20px 36px 20px 0;
 }
 .post-card:hover {
   text-decoration: none;
@@ -625,7 +628,8 @@ figcaption {
   content: "→";
   position: absolute;
   font-size: 24px;
-  top: 30px;
+  top: 19px;
+  line-height: 1.2;
   right: 3px;
   transition: transform 0.2s;
 }
@@ -636,19 +640,23 @@ figcaption {
   color: var(--teal);
 }
 .post-card .post-meta {
-  margin-bottom: 12px;
+  grid-row: 1 / 3;
+  align-self: start;
+  gap: 4px 10px;
+  margin: 3px 0 0;
   color: var(--dim);
 }
 .post-card-title {
-  font-size: clamp(23px, 2.2vw, 30px);
+  font-size: clamp(20px, 1.8vw, 23px);
   letter-spacing: -0.015em;
-  margin-bottom: 10px;
+  text-wrap: pretty;
 }
 .post-card-desc {
   margin: 0;
   color: var(--dim);
-  font-size: 15.5px;
-  max-width: 78ch;
+  font-size: 15px;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 @media (max-width: 740px) {
   body {
@@ -682,11 +690,26 @@ figcaption {
   .container {
     padding: 32px 20px 60px;
   }
+  .post-index {
+    padding-top: 20px;
+  }
+  .post-index h1 {
+    font-size: clamp(24px, 6.7vw, 30px);
+  }
   .post-card {
-    padding: 24px 0;
+    display: block;
+    padding: 14px 0;
+  }
+  .post-card .post-meta {
+    margin: 0 0 5px;
+  }
+  .post-card-title {
+    margin-bottom: 5px;
+    font-size: 19px;
   }
   .post-card:after {
-    top: 15px;
+    top: 11px;
+    font-size: 19px;
   }
   .post-card-desc {
     font-size: 14.5px;

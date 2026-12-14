@@ -12,18 +12,21 @@
       <div class="identity">
         <a href="{{ '/assets/img/shitong-shao-profile.png' | relative_url }}" aria-label="{% if zh %}查看个人照片{% else %}View profile photo{% endif %}"><img src="{{ '/assets/img/shitong-shao-profile-480.webp' | relative_url }}" width="72" height="72" alt="Shitong Shao"></a>
         <div>
-          <p>{% if zh %}生成式人工智能研究者{% else %}Generative AI Researcher{% endif %}</p>
-          <span>{% if zh %}香港科技大学（广州）博士生{% else %}Ph.D. student at HKUST(GZ){% endif %}</span>
+          <h1>{% if zh %}邵世通 <span lang="en">Shitong Shao</span>{% else %}Shitong Shao <span lang="zh-CN">邵世通</span>{% endif %}</h1>
+          <p>{% if zh %}香港科技大学（广州）博士生 <span>师从 Zeke Xie 教授</span>{% else %}Ph.D. student at HKUST(GZ) <span>Advised by Prof. Zeke Xie</span>{% endif %}</p>
         </div>
       </div>
-      <h1>{% if zh %}邵世通 <span>Shitong Shao</span>{% else %}Shitong Shao <span lang="zh-CN">邵世通</span>{% endif %}</h1>
       {% if zh %}
         <p>我研究如何用更少的计算量生成高质量的图像和视频，主要关注<strong>视频扩散、模型蒸馏与高效采样</strong>。</p>
-        <p>我曾在 <strong>ByteDance&nbsp;Seed</strong>&nbsp;| <strong>Hedra.ai</strong>&nbsp;| <strong>SH&nbsp;AI&nbsp;Lab</strong>&nbsp;| <strong>OPPO</strong> 实习。我的博士导师是 Zeke Xie 教授。</p>
       {% else %}
         <p>I work on making image and video generation faster through <strong>video diffusion, model distillation</strong> and <strong>efficient sampling</strong>.</p>
-        <p>I previously interned at <strong>ByteDance&nbsp;Seed</strong>&nbsp;| <strong>Hedra.ai</strong>&nbsp;| <strong>SH&nbsp;AI&nbsp;Lab</strong>&nbsp;| <strong>OPPO</strong>. My Ph.D. advisor is Prof. Zeke Xie.</p>
       {% endif %}
+      <p class="internships">
+        {% if zh %}我曾在{% else %}I previously interned at{% endif %}
+        <span class="employers">
+          <strong>ByteDance&nbsp;Seed</strong><span> | </span><strong>Hedra.ai</strong><span class="divider"> | </span><strong>SH&nbsp;AI&nbsp;Lab</strong><span> | </span><strong>OPPO</strong>{% unless zh %}.{% endunless %}
+        </span>{% if zh %} 实习。{% endif %}
+      </p>
       <div class="contact">
         <a href="mailto:{{ site.data.socials.email }}"><svg><use href="#mail"/></svg>{% if zh %}邮件{% else %}Email{% endif %}</a>
         <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}"><svg><use href="#cap"/></svg>Scholar</a>

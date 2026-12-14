@@ -11,6 +11,8 @@ alternate: /zh/
 
 I’m Shitong Shao (Sutton), a Ph.D. student in Data Science and Analytics at the Hong Kong University of Science and Technology (Guangzhou). At First-Intelligence and Hedra, I worked on HYVideo-1.5 and Character-C3. [Google Scholar · {{ site.citation_count }} citations](https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }})
 
+<div class="directions" markdown="1">
+
 ### Efficient generative modeling
 
 I study video diffusion efficiency across step reduction, model compression, real-time inference, VAE acceleration, and sparse attention. Representative projects include **MagicDistillation**, **FastLightGen**, **AMD**, **PISA**, and **LIVEditor**.
@@ -23,22 +25,20 @@ I explore how initial-noise design and sampling-trajectory optimization can impr
 
 I turn research ideas into deployable video-generation systems, with experience across training, systems optimization, serving, and product integration.
 
+</div>
+
 ## Experience {#experience}
 
-**Research Intern · ByteDance Seed**<br>
-_Started Apr. 22, 2026_<br>
+**Research Intern · ByteDance Seed** _Started Apr. 22, 2026_<br>
 Research on GAN distillation for efficient generative modeling.
 
-**Research Scientist Intern · First-Intelligence**<br>
-_Oct. 2025 – Apr. 1, 2026_<br>
+**Research Scientist Intern · First-Intelligence** _Oct. 2025 – Apr. 1, 2026_<br>
 Real-time generation and efficient deployment for HYVideo-1.5, including four-step video distillation and a 4.5×-accelerated VAE.
 
-**Research Scientist Intern · Hedra**<br>
-_Oct. 2024 – Jul. 2025_<br>
+**Research Scientist Intern · Hedra** _Oct. 2024 – Jul. 2025_<br>
 Built and productionized the distillation pipeline behind Character-C3 for few-step talking-video generation.
 
-**Research Intern · MBZUAI, Zhiqiang Shen's Lab**<br>
-_Jul. 2023 – Mar. 2024_<br>
+**Research Intern · MBZUAI, Zhiqiang Shen's Lab** _Jul. 2023 – Mar. 2024_<br>
 Worked on large-scale dataset condensation and optimization, resulting in G-VBSM (CVPR Highlight) and EDC (NeurIPS).
 
 **Research and Engineering Internships**<br>

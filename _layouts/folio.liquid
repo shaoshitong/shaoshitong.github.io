@@ -52,7 +52,7 @@
       <section class="wrap papers" id="publications">
         <div class="section-heading">
           <h2 id="selected-publications">{% if zh %}精选论文{% else %}Selected publications{% endif %}</h2>
-          <a class="all" href="{{ library | relative_url }}">{% if zh %}全部 {% bibliography_count %} 篇{% else %}All {% bibliography_count %} papers{% endif %} <svg><use href="#right"/></svg></a>
+          <a class="all" href="{{ library | relative_url }}">{% if zh %}全部 {% bibliography_count %} 篇{% else %}All {% bibliography_count %}<span> papers</span>{% endif %} <svg><use href="#right"/></svg></a>
         </div>
         <div class="results">{% bibliography --query @*[selected=true]* --template folio-paper %}</div>
         <a class="all" href="{{ library | relative_url }}">{% if zh %}查看完整论文列表{% else %}Browse all publications{% endif %} <svg><use href="#right"/></svg></a>
@@ -61,9 +61,9 @@
       <div class="wrap profile-content">{{ content }}</div>
     {% when 'library' %}
       <section class="wrap archive papers">
-        <h1>{% if zh %}全部论文{% else %}Publications{% endif %}</h1>
         <div class="find">
-          <label><svg><use href="#icon-search"/></svg><input type="search" id="search" placeholder="{% if zh %}搜索标题、作者或会议期刊{% else %}Search by title, author or venue{% endif %}" aria-label="{% if zh %}搜索论文{% else %}Search publications{% endif %}"></label>
+          <h1>{% if zh %}全部论文{% else %}Publications{% endif %}</h1>
+          <label><svg><use href="#icon-search"/></svg><input type="search" id="search" placeholder="{% if zh %}搜索论文{% else %}Search papers{% endif %}" aria-label="{% if zh %}搜索标题、作者或会议期刊{% else %}Search by title, author or venue{% endif %}"></label>
           <select aria-label="{% if zh %}年份{% else %}Year{% endif %}"><option value="">{% if zh %}所有年份{% else %}All years{% endif %}</option></select>
           <output aria-live="polite">{% bibliography_count %} {% if zh %}篇{% else %}papers{% endif %}</output>
         </div>
